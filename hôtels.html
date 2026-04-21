@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RED PRODUCT - Liste des hôtels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f0f0f0;
+      min-height: 100vh;
+    }
+
+    #sidebar-toggle { display: none; }
+
+    .layout {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 99;
+    }
+
+    .sidebar {
+      width: 240px;
+      background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(20,19,19,0.6)),
+        url('images/hotels/background-img.jpg') center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: transform 0.28s ease;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 20px 18px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .brand-icon {
+      width: 30px; height: 30px;
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: 5px; }
+
+    .sidebar-close {
+      display: none;
+      position: absolute;
+      top: 14px; right: 14px;
+      color: rgba(255,255,255,0.7);
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 101;
+    }
+
+    .menu-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.38);
+      padding: 18px 20px 6px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .sidebar nav { display: flex; flex-direction: column; }
+
+    .nav-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 20px;
+      color: rgba(255,255,255,0.6);
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover { background: white; color: black; }
+    .nav-link.active { background: white; color: #0c0b0b; }
+    .nav-link i { width: 16px; text-align: center; flex-shrink: 0; opacity: 0.8; font-size: 14px; }
+
+    .user-profile {
+      margin-top: auto;
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .user-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #888;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; color: #fff; font-weight: 500;
+      flex-shrink: 0; overflow: hidden;
+    }
+
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .user-name { font-size: 13px; color: #fff; font-weight: 400; white-space: nowrap; }
+
+    .user-status {
+      font-size: 11px; color: rgba(255,255,255,0.45);
+      display: flex; align-items: center; gap: 5px; margin-top: 2px;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%; background: #4caf50;
+      display: inline-block; flex-shrink: 0;
+    }
+
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 0 28px;
+      height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .topbar h1 { font-size: 17px; font-weight: 500; color: #1a1a1a; }
+
+    .menu-toggle-label { display: none; cursor: pointer; font-size: 20px; color: #444; margin-right: 14px; }
+    .topbar-left { display: flex; align-items: center; }
+    .topbar-right { display: flex; align-items: center; gap: 18px; }
+
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      background: #f5f5f5; border-radius: 22px; padding: 7px 16px;
+    }
+
+    .search-box i { font-size: 13px; color: #aaa; flex-shrink: 0; }
+
+    .search-box input {
+      border: none; background: none;
+      font-size: 13px; color: #555; outline: none;
+      width: 150px; font-family: 'Roboto', sans-serif;
+    }
+
+    .search-box input::placeholder { color: #bbb; }
+
+    .bell-wrap { position: relative; cursor: pointer; display: flex; align-items: center; }
+    .bell-wrap i { font-size: 18px; color: #555; }
+
+    .badge {
+      position: absolute; top: -5px; right: -6px;
+      background: #e53935; color: #fff;
+      font-size: 9px; width: 16px; height: 16px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 500;
+    }
+
+    .avatar-sm {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #bbb; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: #fff; cursor: pointer; overflow: hidden;
+    }
+
+    .avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+
+    .logout-icon { cursor: pointer; display: flex; align-items: center; color: #666; transition: color 0.15s; font-size: 18px; }
+    .logout-icon:hover { color: #333; }
+
+    .content { flex: 1; overflow-y: auto; padding: 28px 32px; background: #f5f5f5; }
+
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .page-title { font-size: 21px; font-weight: 400; color: #1a1a1a; display: flex; align-items: center; gap: 10px; }
+    .count-label { font-size: 16px; color: #999; font-weight: 300; }
+
+    .btn-create {
+      background: #fff;
+      border: 1.5px solid #222;
+      border-radius: 7px;
+      padding: 9px 20px;
+      font-size: 13px; font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 7px;
+      color: #1a1a1a;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.15s;
+    }
+
+    .btn-create:hover { background: #f7f7f7; }
+
+    .hotels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .hotel-card {
+      background: #fff; border-radius: 8px; overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+      border: 0.5px solid #e0e0e0;
+    }
+
+    .hotel-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.12); transform: translateY(-2px); }
+
+    .hotel-img { width: 100%; height: 168px; object-fit: cover; display: block; background: #ddd; }
+
+    .hotel-body { padding: 11px 13px 15px; }
+
+    .hotel-addr { font-size: 11px; color: #e53935; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hotel-name { font-size: 15px; font-weight: 500; color: #1a1a1a; margin-bottom: 5px; }
+    .hotel-price { font-size: 12.5px; color: #666; }
+
+    /* ════════════════════════════════════════
+       MODAL
+    ════════════════════════════════════════ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.50);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .modal-header h2 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .modal-header h2 i { font-size: 15px; color: #e53935; }
+
+    .modal-close {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f5f5f5;
+      color: #666;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .modal-close:hover { background: #e8e8e8; color: #1a1a1a; }
+
+    .modal-divider {
+      border: none;
+      border-top: 2px dotted #ccc;
+      margin: 0 24px;
+    }
+
+    .modal-body { padding: 22px 24px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      border: 1.5px solid #e0e0e0;
+      border-radius: 7px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      color: #1a1a1a;
+      font-family: 'Roboto', sans-serif;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: #fafafa;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #1a1a1a;
+      box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+      background: #fff;
+    }
+
+    .form-group input::placeholder { color: #bbb; }
+
+    /* Zone photo */
+    .photo-upload-zone {
+      border: 2px dashed #ddd;
+      border-radius: 9px;
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: #fafafa;
+      position: relative;
+    }
+
+    .photo-upload-zone:hover { border-color: #aaa; background: #f5f5f5; }
+
+    .photo-upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .photo-upload-zone i { font-size: 26px; color: #ccc; margin-bottom: 8px; display: block; }
+
+    .photo-upload-zone .upload-label {
+      font-size: 13px;
+      color: #888;
+      display: block;
+    }
+
+    .photo-upload-zone .upload-hint {
+      font-size: 11px;
+      color: #bbb;
+      margin-top: 4px;
+    }
+
+    #photo-preview {
+      display: none;
+      width: 100%;
+      max-height: 140px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px 22px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .btn-cancel {
+      background: #fff;
+      border: 1.5px solid #ddd;
+      border-radius: 7px;
+      padding: 10px 22px;
+      font-size: 13px;
+      color: #666;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-cancel:hover { background: #f7f7f7; border-color: #bbb; }
+
+    .btn-save {
+      background: #1a1a1a;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 28px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+      display: flex; align-items: center; gap: 7px;
+      transition: background 0.15s;
+    }
+
+    .btn-save:hover { background: #333; }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
+    @media (max-width: 1100px) { .hotels-grid { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 860px)  { .hotels-grid { grid-template-columns: repeat(2,1fr); } }
+
+    @media (max-width: 600px) {
+      .menu-toggle-label { display: flex; }
+
+      .sidebar {
+        position: fixed; top: 0; left: 0;
+        height: 100%; width: 260px;
+        z-index: 100;
+        transform: translateX(-100%);
+      }
+
+      .sidebar-close { display: block; }
+      .sidebar-overlay { display: block; opacity: 0; pointer-events: none; transition: opacity 0.28s; }
+
+      #sidebar-toggle:checked ~ .sidebar-overlay { opacity: 1; pointer-events: auto; }
+      #sidebar-toggle:checked ~ .layout .sidebar,
+      #sidebar-toggle:checked ~ .sidebar { transform: translateX(0); }
+
+      .hotels-grid { grid-template-columns: 1fr; }
+      .search-box input { width: 90px; }
+
+      .form-grid { grid-template-columns: 1fr; }
+      .modal { max-width: 100%; border-radius: 12px 12px 0 0; margin-top: auto; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<input type="checkbox" id="sidebar-toggle">
+<label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <label for="sidebar-toggle" class="sidebar-close"><i class="fa-solid fa-xmark"></i></label>
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <img src="images/hotels/RedProduct.png" alt="Logo">
+      </div>
+      RED PRODUCT
+    </div>
+
+    <div class="menu-label">Principal</div>
+
+    <nav>
+      <a href="#" class="nav-link active"><i class="fa-solid fa-hotel"></i> Liste des hôtels</a>
+      <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+    </nav>
+
+    <div class="user-profile">
+      <div class="user-avatar"><img src="images/hotels/coach.png" alt="Avatar"></div>
+      <div>
+        <div class="user-name">Mouhamet Badiane</div>
+        <div class="user-status"><span class="dot"></span> en ligne</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <label for="sidebar-toggle" class="menu-toggle-label"><i class="fa-solid fa-bars"></i></label>
+        <h1>Liste des hôtels</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Recherche">
+        </div>
+        <div class="bell-wrap">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge">3</span>
+        </div>
+        <div class="avatar-sm"><img src="images/hotels/coach.png" alt="Avatar"></div>
+        <a href="se-connecter.html" class="logout-icon" title="Déconnexion">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="page-header">
+        <div class="page-title">Hôtels <span class="count-label">8</span></div>
+        <button class="btn-create" id="openModal">
+          <i class="fa-solid fa-plus"></i> Créer un nouveau hôtel
+        </button>
+      </div>
+
+      <div class="hotels-grid">
+
+        <div class="hotel-card">
+          <img class="hotel-img" src="images/hotels/TerrouBi.jpg" alt="Hôtel Terrou-Bi">
+          <div class="hotel-body">
+            <div class="hotel-addr">Boulevard Martin Luther King Dakar, 11500</div>
+            <div class="hotel-name">Hôtel Terrou-Bi</div>
+            <div class="hotel-price">25.000 XOF par nuit</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <img class="hotel-img" src="images/hotels/kingFath.png" alt="King Fahd Palace">
+          <div class="hotel-body">
+            <div class="hotel-addr">Rte des Almadies, Dakar</div>
+            <div class="hotel-name">King Fahd Palace</div>
+            <div class="hotel-price">20.000 XOF par nuit</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <img class="hotel-img" src="images/hotels/Radisson.jpg" alt="Radisson Blu Hotel">
+          <div class="hotel-body">
+            <div class="hotel-addr">Rte de la Corniche O, Dakar 16868</div>
+            <div class="hotel-name">Radisson Blu Hotel</div>
+            <div class="hotel-price">22.000 XOF par nuit</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <img class="hotel-img" src="images/hotels/Pullman.jpg" alt="Pullman Dakar Teranga">
+          <div class="hotel-body">
+            <div class="hotel-addr">Place de l'Indépendance, 10 Rue PL 29, Dakar</div>
+            <div class="hotel-name">Pullman Dakar Teranga</div>
+            <div class="hotel-price">30.000 XOF par nuit</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <img class="hotel-img" src="images/hotels/LacRose.jpg" alt="Hôtel Lac Rose">
+          <div class="hotel-body">
+            <div class="hotel-addr">Lac Rose, Dakar</div>
+            <div class="hotel-name">Hôtel Lac Rose</div>
+            <div class="hotel-price">25.000 XOF par nuit</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <img class="hotel-img" src="images/hotels/Saly.jpg" alt="Hôtel Saly">
+          <div class="hotel-body">
+            <div class="hotel-addr">Mbour, Sénégal</div>
+            <div class="hotel-name">Hôtel Saly</div>
+            <div class="hotel-price">20.000 XOF par nuit</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <img class="hotel-img" src="images/hotels/PalmBeach.jpg" alt="Palm Beach Resort & Spa">
+          <div class="hotel-body">
+            <div class="hotel-addr">BP64, Saly 23000</div>
+            <div class="hotel-name">Palm Beach Resort & Spa</div>
+            <div class="hotel-price">22.000 XOF par nuit</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <img class="hotel-img" src="images/hotels/terannga.jpg" alt="Dakar Teranga">
+          <div class="hotel-body">
+            <div class="hotel-addr">Place de l'Indépendance, 10 Rue PL 29, Dakar</div>
+            <div class="hotel-name">Dakar Teranga</div>
+            <div class="hotel-price">30.000 XOF par nuit</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ════════════════════════════════════════
+     MODAL — Créer un nouveau hôtel
+════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+    <div class="modal-header">
+      <h2 id="modalTitle"><i class="fa-solid fa-hotel"></i> Créer un nouveau hôtel</h2>
+      <button class="modal-close" id="closeModal" aria-label="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <hr class="modal-divider">
+
+    <div class="modal-body">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="hotelName">Nom de l'hôtel</label>
+          <input type="text" id="hotelName" placeholder="Ex : Hôtel Terrou-Bi">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelAddr">Adresse</label>
+          <input type="text" id="hotelAddr" placeholder="Ex : Boulevard M. L. King, Dakar">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelEmail">Email</label>
+          <input type="email" id="hotelEmail" placeholder="contact@hotel.sn">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelPhone">Téléphone</label>
+          <input type="tel" id="hotelPhone" placeholder="+221 77 000 00 00">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelPrice">Prix par nuit</label>
+          <input type="number" id="hotelPrice" placeholder="Ex : 25000" min="0">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelCurrency">Devise</label>
+          <select id="hotelCurrency">
+            <option value="XOF" selected>XOF – Franc CFA</option>
+            <option value="EUR">EUR – Euro</option>
+            <option value="USD">USD – Dollar</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label>Photo de l'hôtel</label>
+          <div class="photo-upload-zone" id="photoZone">
+            <input type="file" id="hotelPhoto" accept="image/*">
+            <i class="fa-regular fa-image"></i>
+            <span class="upload-label">Cliquez ou glissez une photo ici</span>
+            <span class="upload-hint">JPG, PNG, WEBP — max 5 Mo</span>
+            <img id="photo-preview" alt="Aperçu">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" id="cancelModal">Annuler</button>
+      <button class="btn-save">
+        <i class="fa-solid fa-floppy-disk"></i> Enregistrer
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const openBtn      = document.getElementById('openModal');
+  const backdrop     = document.getElementById('modalBackdrop');
+  const closeBtn     = document.getElementById('closeModal');
+  const cancelBtn    = document.getElementById('cancelModal');
+  const photoInput   = document.getElementById('hotelPhoto');
+  const photoPreview = document.getElementById('photo-preview');
+
+  function openModal() {
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  cancelBtn.addEventListener('click', closeModal);
+
+  // Fermer en cliquant sur le fond
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  // Fermer avec Échap
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal();
+  });
+
+  // Prévisualisation de la photo
+  photoInput.addEventListener('change', () => {
+    const file = photoInput.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        photoPreview.src = e.target.result;
+        photoPreview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+</script>
+
+</body>
+</html>

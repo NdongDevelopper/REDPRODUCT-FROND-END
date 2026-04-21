@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RED PRODUCT - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<!-- Checkbox cachée — sert de toggle pour la sidebar mobile -->
+<input type="checkbox" id="sidebar-toggle">
+
+<!-- Overlay : clic = fermeture -->
+<label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+<div class="container">
+
+    <!-- ══════════════ Sidebar ══════════════ -->
+    <aside class="sidebar">
+
+        <!-- Bouton fermeture (mobile uniquement) -->
+        <label for="sidebar-toggle" class="sidebar-close">
+            <i class="fa-solid fa-xmark"></i>
+        </label>
+
+        <div class="sidebar-brand">
+            <img src="images/hotels/RedProduct.png" alt="Logo">
+            RED PRODUCT
+        </div>
+
+        <p class="menu-label">Principal</p>
+
+        <nav>
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-tachometer-alt nav-icon hover-gray"></i> Dashboard </a>
+            
+        
+            <a href="hôtels.html" class="nav-link">
+                <i class="fas fa-hotel nav-icon hover-gray"></i> Listes des hôtels</a>
+        </nav>
+
+        <div class="user-profile">
+            <img src="images/hotels/coach.png" alt="Avatar">
+            <div class="user-info">
+                <span class="name">Mouhamet Badiane</span>
+                <span class="status"><span class="dot"></span> en ligne</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ══════════════ Main ══════════════ -->
+    <main class="main-content">
+
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <!-- Hamburger (mobile) -->
+                <label for="sidebar-toggle" class="menu-toggle-label">
+                    <i class="fa-solid fa-bars"></i>
+                </label>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="top-bar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Recherche">
+                </div>
+
+                <div class="top-icons">
+                    <div class="bell-container">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <img src="images/hotels/coach.png" class="avatar-small" alt="User">
+                    <a href="se-connecter.html" class="logout-icon" title="Déconnexion">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                      </a>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2>Bienvenue sur RED Product</h2>
+            <p>Lorem ipsum dolor sit amet consectetur</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="card">
+                <div class="icon-circle purple"><i class="fas fa-envelope-open-text"></i></div>
+                <div class="card-text">
+                    <h3>125 <span>Formulaires</span></h3>
+                    <p>Je ne sais pas quoi mettre</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon-circle teal"><i class="fas fa-comment-alt"></i></div>
+                <div class="card-text">
+                    <h3>40 <span>Messages</span></h3>
+                    <p>Je ne sais pas quoi mettre</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon-circle yellow"><i class="fas fa-users"></i></div>
+                <div class="card-text">
+                    <h3>600 <span>Utilisateurs</span></h3>
+                    <p>Je ne sais pas quoi mettre</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon-circle red"><i class="fas fa-envelope"></i></div>
+                <div class="card-text">
+                    <h3>25 <span>E-mails</span></h3>
+                    <p>Je ne sais pas quoi mettre</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon-circle purple-dark"><i class="fas fa-hotel"></i></div>
+                <div class="card-text">
+                    <h3>40 <span>Hôtels</span></h3>
+                    <p>Je ne sais pas quoi mettre</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon-circle blue"><i class="fas fa-building"></i></div>
+                <div class="card-text">
+                    <h3>02 <span>Entités</span></h3>
+                    <p>Je ne sais pas quoi mettre</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

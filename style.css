@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+.header {
+    
+    color: #ffffff14;
+    padding: 20px;
+    text-align: center;
+}
+body {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(20, 19, 19, 0.5)),
+        url('images/hotels/background-img.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: #fff;
+}
+
+.wrapper p {
+    color: black;
+    margin-bottom: 40px;
+}
+
+section {
+    background-color: #fff;
+    padding: 30px;
+    width: 420px;
+    border: none;
+}
+
+section h1 {
+    color: #0c0b0b;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+    padding: 30px;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px 45px 15px 20px;
+    border-radius: 25px;
+    outline: none;
+    background-color: transparent;
+    border: 2px solid rgba(9,9,9,0.2);
+    color: #292525;
+}
+
+.input-box i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #080808;
+}
+
+.forgot {
+    margin-bottom: 15px;
+}
+
+.input-box input::placeholder {
+    color: #1e1d1d;
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #030202;
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background-color: gray;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.btn:hover {
+    background-color: #e84f4f;
+    color: #fff;
+}
+
+.register-link {
+    text-align: center;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.register-link a {
+    color: #d8cf7d;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.5s;
+    font-size: 16px;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.input-box label {
+    color: #1e1d1d;
+}
+
+.input-box12 {
+    color: #1e1d1d;
+    display: inline-block;
+}
+
+.form-container {
+    background: white;
+    border-radius: 12px;
+    padding: 80px;
+    width: 800px;
+    height: 800px;
+    margin: auto;
+}
+
+.header {
+    text-align: left;
+    margin-bottom: 40px;
+    color: gray;
+}
+
+.contact {
+    display: grid;
+    grid-template-columns: auto auto;
+    padding: 10px;
+    gap: 30px;
+    justify-content: center;
+    margin-right: 2px;
+    margin-left: -20px;
+}
+
+.contact input {
+    font-size: 30px;
+    padding: 10px 30px 10px 23px;
+    border: gray 1px solid;
+    border-radius: 10px;
+    margin-top: 10px;
+    background-color: white;
+}
+
+.contact label {
+    color: gray;
+    margin-left: 10px;
+}
+
+.contact1 input {
+    font-size: 14px;
+    text-align: left;
+    border: gray 1px solid;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-right: 15px;
+    margin-left: 10px;
+    background-color: white;
+    width: 100%;
+}
+
+.photo input {
+    border: 1px solid gray;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 30px 10px 150px 10px;
+    width: 100%;
+    margin-top: 10px;
+    
+}
+
+.photo label {
+    margin-bottom: 15px;
+}
+
+.button {
+    background-color: gray;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 25px;
+    display: block;
+    margin-left: auto;
+}
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .form-container {
+        width: 90%;
+        height: auto;
+        padding: 40px;
+    }
+
+    .button {
+        margin-left: auto;
+        
+    }
+}
+
+@media (max-width: 768px) {
+    .contact {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact input {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    section {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .btn {
+        font-size: 16px;
+    }
+
+    .register-link a {
+        font-size: 14px;
+    }
+
+    .photo input {
+        padding: 15px 10px 50px 10px;
+        width: 100%;
+    }
+}
+
+
+
+
+    
