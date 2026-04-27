@@ -1,15 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RED PRODUCT - Liste des hôtels</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
@@ -440,306 +429,96 @@
 
     .btn-save:hover { background: #333; }
 
+
+
+
+
+    .hotel-actions {
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        border-top: 1px solid #f0f0f0;
+      }
+      
+      .btn-edit, .btn-delete {
+        flex: 1;
+        padding: 8px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        transition: opacity 0.2s;
+      }
+      
+      .btn-edit {
+        background: #f0f4ff;
+        color: #3b5bdb;
+      }
+      
+      .btn-delete {
+        background: #fff0f0;
+        color: #e03131;
+      }
+      
+      .btn-edit:hover, .btn-delete:hover {
+        opacity: 0.8;
+      }
+
     /* ════════════════════════════════════════
        RESPONSIVE
     ════════════════════════════════════════ */
-    @media (max-width: 1100px) { .hotels-grid { grid-template-columns: repeat(3,1fr); } }
-    @media (max-width: 860px)  { .hotels-grid { grid-template-columns: repeat(2,1fr); } }
+   /* ════════════════════════════════════════
+    RESPONSIVE (Tablettes et Mobiles)
+════════════════════════════════════════ */
+@media (max-width: 1100px) { 
+    .hotels-grid { grid-template-columns: repeat(3, 1fr); } 
+}
 
-    @media (max-width: 600px) {
-      .menu-toggle-label { display: flex; }
+@media (max-width: 1024px) { /* Seuil Tablette */
+    .menu-toggle-label { display: flex; } /* Affiche l'icône hamburger */
 
-      .sidebar {
-        position: fixed; top: 0; left: 0;
-        height: 100%; width: 260px;
+    .sidebar {
+        position: fixed; 
+        top: 0; 
+        left: 0;
+        height: 100%; 
+        width: 260px;
         z-index: 100;
-        transform: translateX(-100%);
-      }
-
-      .sidebar-close { display: block; }
-      .sidebar-overlay { display: block; opacity: 0; pointer-events: none; transition: opacity 0.28s; }
-
-      #sidebar-toggle:checked ~ .sidebar-overlay { opacity: 1; pointer-events: auto; }
-      #sidebar-toggle:checked ~ .layout .sidebar,
-      #sidebar-toggle:checked ~ .sidebar { transform: translateX(0); }
-
-      .hotels-grid { grid-template-columns: 1fr; }
-      .search-box input { width: 90px; }
-
-      .form-grid { grid-template-columns: 1fr; }
-      .modal { max-width: 100%; border-radius: 12px 12px 0 0; margin-top: auto; }
-      .modal-backdrop { align-items: flex-end; padding: 0; }
+        transform: translateX(-100%); /* Cache la sidebar par défaut */
     }
-  </style>
-</head>
-<body>
 
-<input type="checkbox" id="sidebar-toggle">
-<label for="sidebar-toggle" class="sidebar-overlay"></label>
-
-<div class="layout">
-
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <label for="sidebar-toggle" class="sidebar-close"><i class="fa-solid fa-xmark"></i></label>
-
-    <div class="sidebar-brand">
-      <div class="brand-icon">
-        <img src="images/hotels/RedProduct.png" alt="Logo">
-      </div>
-      RED PRODUCT
-    </div>
-
-    <div class="menu-label">Principal</div>
-
-    <nav>
-      <a href="#" class="nav-link active"><i class="fa-solid fa-hotel"></i> Liste des hôtels</a>
-      <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
-    </nav>
-
-    <div class="user-profile">
-      <div class="user-avatar"><img src="images/hotels/coach.png" alt="Avatar"></div>
-      <div>
-        <div class="user-name">Mouhamet Badiane</div>
-        <div class="user-status"><span class="dot"></span> en ligne</div>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main -->
-  <main class="main">
-
-    <header class="topbar">
-      <div class="topbar-left">
-        <label for="sidebar-toggle" class="menu-toggle-label"><i class="fa-solid fa-bars"></i></label>
-        <h1>Liste des hôtels</h1>
-      </div>
-      <div class="topbar-right">
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" placeholder="Recherche">
-        </div>
-        <div class="bell-wrap">
-          <i class="fa-regular fa-bell"></i>
-          <span class="badge">3</span>
-        </div>
-        <div class="avatar-sm"><img src="images/hotels/coach.png" alt="Avatar"></div>
-        <a href="se-connecter.html" class="logout-icon" title="Déconnexion">
-          <i class="fa-solid fa-right-from-bracket"></i>
-        </a>
-      </div>
-    </header>
-
-    <div class="content">
-
-      <div class="page-header">
-        <div class="page-title">Hôtels <span class="count-label">8</span></div>
-        <button class="btn-create" id="openModal">
-          <i class="fa-solid fa-plus"></i> Créer un nouveau hôtel
-        </button>
-      </div>
-
-      <div class="hotels-grid">
-
-        <div class="hotel-card">
-          <img class="hotel-img" src="images/hotels/TerrouBi.jpg" alt="Hôtel Terrou-Bi">
-          <div class="hotel-body">
-            <div class="hotel-addr">Boulevard Martin Luther King Dakar, 11500</div>
-            <div class="hotel-name">Hôtel Terrou-Bi</div>
-            <div class="hotel-price">25.000 XOF par nuit</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <img class="hotel-img" src="images/hotels/kingFath.png" alt="King Fahd Palace">
-          <div class="hotel-body">
-            <div class="hotel-addr">Rte des Almadies, Dakar</div>
-            <div class="hotel-name">King Fahd Palace</div>
-            <div class="hotel-price">20.000 XOF par nuit</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <img class="hotel-img" src="images/hotels/Radisson.jpg" alt="Radisson Blu Hotel">
-          <div class="hotel-body">
-            <div class="hotel-addr">Rte de la Corniche O, Dakar 16868</div>
-            <div class="hotel-name">Radisson Blu Hotel</div>
-            <div class="hotel-price">22.000 XOF par nuit</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <img class="hotel-img" src="images/hotels/Pullman.jpg" alt="Pullman Dakar Teranga">
-          <div class="hotel-body">
-            <div class="hotel-addr">Place de l'Indépendance, 10 Rue PL 29, Dakar</div>
-            <div class="hotel-name">Pullman Dakar Teranga</div>
-            <div class="hotel-price">30.000 XOF par nuit</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <img class="hotel-img" src="images/hotels/LacRose.jpg" alt="Hôtel Lac Rose">
-          <div class="hotel-body">
-            <div class="hotel-addr">Lac Rose, Dakar</div>
-            <div class="hotel-name">Hôtel Lac Rose</div>
-            <div class="hotel-price">25.000 XOF par nuit</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <img class="hotel-img" src="images/hotels/Saly.jpg" alt="Hôtel Saly">
-          <div class="hotel-body">
-            <div class="hotel-addr">Mbour, Sénégal</div>
-            <div class="hotel-name">Hôtel Saly</div>
-            <div class="hotel-price">20.000 XOF par nuit</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <img class="hotel-img" src="images/hotels/PalmBeach.jpg" alt="Palm Beach Resort & Spa">
-          <div class="hotel-body">
-            <div class="hotel-addr">BP64, Saly 23000</div>
-            <div class="hotel-name">Palm Beach Resort & Spa</div>
-            <div class="hotel-price">22.000 XOF par nuit</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <img class="hotel-img" src="images/hotels/terannga.jpg" alt="Dakar Teranga">
-          <div class="hotel-body">
-            <div class="hotel-addr">Place de l'Indépendance, 10 Rue PL 29, Dakar</div>
-            <div class="hotel-name">Dakar Teranga</div>
-            <div class="hotel-price">30.000 XOF par nuit</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-  </main>
-</div>
-
-<!-- ════════════════════════════════════════
-     MODAL — Créer un nouveau hôtel
-════════════════════════════════════════ -->
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-
-    <div class="modal-header">
-      <h2 id="modalTitle"><i class="fa-solid fa-hotel"></i> Créer un nouveau hôtel</h2>
-      <button class="modal-close" id="closeModal" aria-label="Fermer">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <hr class="modal-divider">
-
-    <div class="modal-body">
-      <div class="form-grid">
-
-        <div class="form-group">
-          <label for="hotelName">Nom de l'hôtel</label>
-          <input type="text" id="hotelName" placeholder="Ex : Hôtel Terrou-Bi">
-        </div>
-
-        <div class="form-group">
-          <label for="hotelAddr">Adresse</label>
-          <input type="text" id="hotelAddr" placeholder="Ex : Boulevard M. L. King, Dakar">
-        </div>
-
-        <div class="form-group">
-          <label for="hotelEmail">Email</label>
-          <input type="email" id="hotelEmail" placeholder="contact@hotel.sn">
-        </div>
-
-        <div class="form-group">
-          <label for="hotelPhone">Téléphone</label>
-          <input type="tel" id="hotelPhone" placeholder="+221 77 000 00 00">
-        </div>
-
-        <div class="form-group">
-          <label for="hotelPrice">Prix par nuit</label>
-          <input type="number" id="hotelPrice" placeholder="Ex : 25000" min="0">
-        </div>
-
-        <div class="form-group">
-          <label for="hotelCurrency">Devise</label>
-          <select id="hotelCurrency">
-            <option value="XOF" selected>XOF – Franc CFA</option>
-            <option value="EUR">EUR – Euro</option>
-            <option value="USD">USD – Dollar</option>
-          </select>
-        </div>
-
-        <div class="form-group full">
-          <label>Photo de l'hôtel</label>
-          <div class="photo-upload-zone" id="photoZone">
-            <input type="file" id="hotelPhoto" accept="image/*">
-            <i class="fa-regular fa-image"></i>
-            <span class="upload-label">Cliquez ou glissez une photo ici</span>
-            <span class="upload-hint">JPG, PNG, WEBP — max 5 Mo</span>
-            <img id="photo-preview" alt="Aperçu">
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="modal-footer">
-      <button class="btn-cancel" id="cancelModal">Annuler</button>
-      <button class="btn-save">
-        <i class="fa-solid fa-floppy-disk"></i> Enregistrer
-      </button>
-    </div>
-
-  </div>
-</div>
-
-<script>
-  const openBtn      = document.getElementById('openModal');
-  const backdrop     = document.getElementById('modalBackdrop');
-  const closeBtn     = document.getElementById('closeModal');
-  const cancelBtn    = document.getElementById('cancelModal');
-  const photoInput   = document.getElementById('hotelPhoto');
-  const photoPreview = document.getElementById('photo-preview');
-
-  function openModal() {
-    backdrop.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal() {
-    backdrop.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  openBtn.addEventListener('click', openModal);
-  closeBtn.addEventListener('click', closeModal);
-  cancelBtn.addEventListener('click', closeModal);
-
-  // Fermer en cliquant sur le fond
-  backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) closeModal();
-  });
-
-  // Fermer avec Échap
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal();
-  });
-
-  // Prévisualisation de la photo
-  photoInput.addEventListener('change', () => {
-    const file = photoInput.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        photoPreview.src = e.target.result;
-        photoPreview.style.display = 'block';
-      };
-      reader.readAsDataURL(file);
+    .sidebar-close { display: block; } /* Affiche le bouton X dans la sidebar */
+    
+    .sidebar-overlay { 
+        display: block; 
+        opacity: 0; 
+        pointer-events: none; 
+        transition: opacity 0.28s; 
     }
-  });
-</script>
 
-</body>
-</html>
+    /* Logique d'ouverture via la checkbox */
+    #sidebar-toggle:checked ~ .sidebar-overlay { 
+        opacity: 1; 
+        pointer-events: auto; 
+    }
+    
+    #sidebar-toggle:checked ~ .layout .sidebar,
+    #sidebar-toggle:checked ~ .sidebar { 
+        transform: translateX(0); 
+    }
+
+    /* Ajustement de la grille pour tablettes */
+    .hotels-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .hotels-grid { grid-template-columns: 1fr; }
+    .search-box input { width: 90px; }
+    .topbar { padding: 0 15px; }
+    
+    .modal { max-width: 100%; border-radius: 12px 12px 0 0; margin-top: auto; }
+    .modal-backdrop { align-items: flex-end; padding: 0; }
+    .form-grid { grid-template-columns: 1fr; }
+}
+  

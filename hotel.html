@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RED PRODUCT - Liste des hôtels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="hotel.js" defer></script>
+  <link rel="stylesheet" href="hotel.css">
+</head>
+<body>
+
+<input type="checkbox" id="sidebar-toggle">
+<label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+<div class="layout">
+
+  <!-- ══════════════ Sidebar ══════════════ -->
+  <aside class="sidebar">
+    <label for="sidebar-toggle" class="sidebar-close">
+      <i class="fa-solid fa-xmark"></i>
+    </label>
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <img src="images/hotels/RedProduct.png" alt="Logo">
+      </div>
+      RED PRODUCT
+    </div>
+
+    <div class="menu-label">Principal</div>
+
+    <nav>
+      <a href="#" class="nav-link active">
+        <i class="fa-solid fa-hotel"></i> Liste des hôtels
+      </a>
+      <a href="dashboard.html" class="nav-link">
+        <i class="fa-solid fa-gauge-high"></i> Dashboard
+      </a>
+    </nav>
+
+    <div class="user-profile">
+      <div class="user-avatar">
+        <img src="images/hotels/coach.png" alt="Avatar">
+      </div>
+      <div>
+        <div class="user-name" id="nom-user">Chargement...</div>
+        <div class="user-status"><span class="dot"></span> en ligne</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════════ Main ══════════════ -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <label for="sidebar-toggle" class="menu-toggle-label">
+          <i class="fa-solid fa-bars"></i>
+        </label>
+        <h1>Liste des hôtels</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Recherche">
+        </div>
+        <div class="bell-wrap">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge">3</span>
+        </div>
+        <div class="avatar-sm">
+          <img src="images/hotels/coach.png" alt="Avatar">
+        </div>
+        <a href="se-connecter.html" class="logout-icon" id="btn-deconnexion" title="Déconnexion">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="page-header">
+        <div class="page-title">
+          Hôtels <span class="count-label">0</span>
+        </div>
+        <button class="btn-create" id="openModal">
+          <i class="fa-solid fa-plus"></i> Créer un nouveau hôtel
+        </button>
+      </div>
+
+      <!-- ══ Grille hôtels — remplie par hotel.js ══ -->
+      <div class="hotels-grid">
+        <p class="loading-msg">
+          <i class="fa-solid fa-spinner fa-spin"></i> Chargement des hôtels...
+        </p>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ════════════════════════════════════════
+     MODAL — Créer / Modifier un hôtel
+════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+    <div class="modal-header">
+      <h2 id="modalTitle">
+        <i class="fa-solid fa-hotel"></i> Créer un nouveau hôtel
+      </h2>
+      <button class="modal-close" id="closeModal" aria-label="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <hr class="modal-divider">
+
+    <div class="modal-body">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="hotelName">Nom de l'hôtel *</label>
+          <input type="text" id="hotelName" placeholder="Ex : Hôtel Terrou-Bi">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelAddr">Adresse *</label>
+          <input type="text" id="hotelAddr" placeholder="Ex : Boulevard M. L. King, Dakar">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelEmail">Email</label>
+          <input type="email" id="hotelEmail" placeholder="contact@hotel.sn">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelPhone">Téléphone</label>
+          <input type="tel" id="hotelPhone" placeholder="+221 77 000 00 00">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelPrice">Prix par nuit *</label>
+          <input type="number" id="hotelPrice" placeholder="Ex : 25000" min="0">
+        </div>
+
+        <div class="form-group">
+          <label for="hotelCurrency">Devise</label>
+          <select id="hotelCurrency">
+            <option value="XOF" selected>XOF – Franc CFA</option>
+            <option value="EUR">EUR – Euro</option>
+            <option value="USD">USD – Dollar</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label>Photo de l'hôtel</label>
+          <div class="photo-upload-zone" id="photoZone">
+            <input type="file" id="hotelPhoto" accept="image/*">
+            <i class="fa-regular fa-image"></i>
+            <span class="upload-label">Cliquez ou glissez une photo ici</span>
+            <span class="upload-hint">JPG, PNG, WEBP — max 5 Mo</span>
+            <img id="photo-preview" alt="Aperçu" style="display:none;">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" id="cancelModal">
+        <i class="fa-solid fa-xmark"></i> Annuler
+      </button>
+      <button class="btn-save" id="btn-save">
+        <i class="fa-solid fa-floppy-disk"></i> Enregistrer
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     MODAL — Confirmation suppression
+════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modalSupprimer">
+  <div class="modal modal-sm" role="dialog" aria-modal="true">
+
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-triangle-exclamation"></i> Confirmer la suppression</h2>
+      <button class="modal-close" id="closeSupprimer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <hr class="modal-divider">
+
+    <div class="modal-body">
+      <p style="text-align:center; padding: 10px 0;">
+        Voulez-vous vraiment supprimer cet hôtel ?<br>
+        <strong>Cette action est irréversible.</strong>
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" id="annulerSupprimer">
+        <i class="fa-solid fa-xmark"></i> Annuler
+      </button>
+      <button class="btn-delete-confirm" id="confirmerSupprimer">
+        <i class="fa-solid fa-trash"></i> Supprimer
+      </button>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
